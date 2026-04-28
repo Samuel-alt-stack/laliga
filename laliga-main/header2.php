@@ -1,0 +1,28 @@
+<?php
+require_once "app.php";
+
+$isLogged = isUserLoggedIn();
+?>
+<header class="site-header">
+    <div class="menu-btn">
+        <div class="dropdown">
+            <button class="btn btn-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <img src="img/menu.png" alt="Menu" class="menu-icon">
+            </button>
+            <ul class="dropdown-menu">
+                <?php if ($isLogged): ?>
+                    <li><a class="dropdown-item" href="equipos.php">Equipos</a></li>
+                    <li><a class="dropdown-item" href="jugadores.php">Jugadores</a></li>
+                    <li><a class="dropdown-item" href="logout.php">Cerrar sesion</a></li>
+                <?php else: ?>
+                    <li><a class="dropdown-item" href="login.php">Iniciar sesion</a></li>
+                    <li><a class="dropdown-item" href="registro.php">Registro</a></li>
+                <?php endif; ?>
+            </ul>
+        </div>
+    </div>
+
+    <div class="logo">
+        <a href="index.php"><img src="img/logoheader.png" alt="Logo" class="logo-img"></a>
+    </div>
+</header>
